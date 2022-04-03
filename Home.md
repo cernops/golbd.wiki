@@ -66,3 +66,84 @@ As well as creation, the Ermis GUI also allows:
 A user can do the modification and deletion operations as long as he is registered as owner of the base hostgroup of the alias, see man ai-pwn. Read operations are for the moment allowed to all authenticated users.
 
 As the mechanics are the same as with creation, the maximal latency of the modifications is also 30 minutes.
+
+# How to define DNS Load Balanced Alias Members
+
+In what follows, we describe how a user should configure hosts designated to be behind a specific DNS LB alias.
+
+* First of all, you have to define the load balanced alias as described in the above section [DNS LB Alias Definition](alias.md).
+* Once this is done, alias member nodes may be configured for the LB alias by letting their Puppet configuration. This could be done either in the manifests or in the hiera data. The two options are as follow:
+
+
+**Defining the alias in puppet**
+
+```puppet
+class xxxx::loadbalancing {
+
+  include '::lbclient'
+
+  #Define the alias, and the checks that have to be executed
+  lbclient::alias { 'xxxx.cern.ch':
+    checks => ['nologin', 'roger', 'sshdaemon', 'tmpfull', 'xsessions', {'type' =>'collectd', 'data' => '[systemd-nscd/gauge-running]>0' }]
+  }
+
+  # Checks can be added later on as well:
+  lbclient::alias::check{'second collectd check':
+    check => {type => 'collectd',
+              data => '[systemd-sshd/gauge-running]>0',}
+  }
+
+  ...
+
+}
+```
+
+**Defining the alias in hiera**
+
+```puppet
+class xxxx::loadbalancing {
+
+include '::lbclient'
+...
+}
+```
+
+```yaml
+---
+lbclient::aliases::definitions:
+  xxx.cern.ch:
+    checks:
+      - nologin
+      - roger
+      - sshdaemon
+      - type: collectd
+        data: '[systemd-nscd/gauge-running]>0'
+    loads:
+      - type: collectd
+        data: '[load/load-relative:shortterm]*125 + 1'
+
+```
+
+!!! warning
+    When defining the client, remember to use the FQDN for the node (cern.ch included).
+
+An example can be found in the [configuration of LXPLUS in GitLab]({{ aiwwwgitdir }}/it-puppet-hostgroup-lxplus/blob/qa/code/manifests/nodes/login.pp).
+
+Type `lbclient::alias` is defined in `modules/lbclient/manifests/alias.pp`. The list under `checks` will be used for *health monitoring* of the load balanced alias. `checks` could be either a string (for checks that do not require parameters), or a dictionary, with the keys `type` and `data`. For consistency reasons, the `checks` without parameters could also be sent as a dictionary with only `type` ( in other words, it is equivalent to put `checks => ['nologin']` and `checks => [{'type' =>'nologin'}]`).
+
+Here follow the details:
+
+* If `nologin`  then the existence of either files `/etc/iss.nologin` or `/etc/nologin` will be checked so the machine will be removed from the load balanced alias when they exist.
+* If `sshdaemon` the machine will be removed from the load balanced alias when the sshd (daemon on port 22) is not running.
+* If `tmpfull` the machine will be removed from the load balanced alias when /tmp is full.
+* If `ftpdaemon` the machine will be removed from the load balanced alias when the ftpd (daemon on port 21) is not running.
+* If `gridftpdaemon` the machine will be removed from the load balanced alias when the gridftpd (daemon on port 2811) is not running.
+* If `webdaemon` the machine will be removed from the load balanced alias when the httpd (daemon on port 80) is not running.
+* If `xsessions` the lbclient will take into account how many X windows managers (GNOME, KDE, FVWM) are running for the built-in metric load calculation.
+* If `swaping` the lbclient will take into account if the node is swaping (makes an average over 2 seconds) for the built-in metric load calculation.
+* If `afs` the machine will be removed from the load balanced alias when afs is not running (check by stat entries in /afs/cern.ch/user/).
+* If `eos` the machine will be removed from the load balanced alias when one of the mounted EOS filesystems returns error with 'Transport endpoint is not connected' or 'Operation not supported' or timeout to the 'eosxd get eos.mgmurl' command.
+* If `roger` the machine will be removed from the load balanced alias when the Roger *appstate* is not 'production' (check by querying /etc/roger/current.yaml, which is updated by CERNMegabus service).
+* If `{type => command, data => <scriptname> }` the lbclient will run the program `<scriptname>` and the machine will be removed from the load balanced alias when the return code is != 0. Please note that you risk the lbclient to timeout if the program `<scriptname>` takes more then 3 seconds to respond.
+* If `{type => collectd, data => <collectdexpression>}`, the machine will be removed from the load balanced alias when the `<collectdexpression>` is false.
+
