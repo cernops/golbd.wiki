@@ -17,3 +17,52 @@ We have produced a *LBaaS* interface with a self-service GUI to facilitate alias
 
 How we define DNS load balanced aliases and how to use them is in the next section.
 
+# How to add a DNS Load Balanced Alias
+
+Here follows to create a DNS Load Balanced Alias for his service.
+
+* DNS load balanced aliases can be created using the Ermis self-service GUI in [https://aiermis.cern.ch/lbweb](https://aiermis.cern.ch/lbweb)
+* The Ermis GUI uses CERN Single Sign On authentication.
+* This GUI uses *hostgroup* based authorisation so any user can do the operations as long as he is registered as owner of the base hostgroup of the alias, see man ai-pwn.
+* The GUI feeds the alias information to the Ermis REST service that is used by the Puppet type that generates the configuration of the LBD servers. The Puppet run interval in the LBD servers is currently 30 minutes. So once the alias is created in the GUI it will appear with a maximal latency of 30 minutes in the LBD servers.
+
+## Detailed Procedure:
+
+1\. CERN SSO Login.
+
+2\. Go to `Add LB Alias`. The display should look as follows:
+
+![addingfullalias.png ](images/addingfullalias.png "addingfullalias")
+
+3\. Fill a desired name for your alias as shown above. If it has not been specified, the domain `.cern.ch"` will be added. Note that the alias can also be on a subdomain, like `myalias.mydomain.cern.ch`.
+
+4\. Choose whether your alias will be `external`, ie. visible in the CERN external DNS server or not. Please note that being visible in the CERN external DNS server will not automatically open external access to the LB alias member nodes in the CERN firewall. If needed, please read the section [External Access](external.md).
+
+5\. Provide a `hostgroup`. Only alias members belonging to the same base level `hostgroup` will be allowed. Only users that are owners of this `hostgroup` will be allowed to manage the alias.
+
+6\. If needed, add the parameters like the 'canonical name records' and the 'best hosts'.
+
+7\. Submit you request.
+
+8\. Configure the alias member nodes in `Puppet` following the section [How to define DNS Load Balanced Alias Members](aliasmembers.md).
+
+9\. Wait until Puppet runs in the nodes and in the LBD server (max 30 min for the LBD server).
+
+## Other Operations:
+
+As well as creation, the Ermis GUI also allows:
+
+* Modification with `"Modify LB Alias"`. The display should look as follows:
+  ![modifyalias.png](images/modifyalias.png "modifyalias")
+* And deletion with `"Delete LB Alias"`:
+  ![deletealias.png](images/deletealias.png "deletealias")
+* You can also display the log of your LB alias in monit-timber.cern.ch by selecting it in the `"LB Alias Logs"` section of the GUI:
+  ![displaylogalias](images/displaylogalias.png "displaylogalias")
+
+  You will be re-directed to a timber dashboard. The default dashboard contains graphs showing the members of the alias over time. Cliking on the `Server logs` link will display the logs related to this particular alias
+
+  ![examplealiaslog](images/examplealiaslog.png "examplealiaslog")
+
+A user can do the modification and deletion operations as long as he is registered as owner of the base hostgroup of the alias, see man ai-pwn. Read operations are for the moment allowed to all authenticated users.
+
+As the mechanics are the same as with creation, the maximal latency of the modifications is also 30 minutes.
