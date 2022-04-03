@@ -16,3 +16,9 @@ The lbclient provides a built-in load metric. Alternative load metrics can be co
 We have produced a *LBaaS* interface with a self-service GUI to facilitate alias creation and management.
 
 How we define DNS load balanced aliases and how to use them is in the next section.
+
+## DNS Aliases that are not load balanced
+
+Normal DNS aliases that are not balanced (CNAME) may be defined for each node in the LANDB GUI in [https://network.cern.ch](https://network.cern.ch). Please note that normal DNS aliases are not part of the DNS Load Balancing service.
+
+Please also note that there is a caveat for OpenStack VMS because the Cloud team has taken control of the LANDB entries for the VMs. So you should follow the instructions in the [CERN Cloud documentation](https://clouddocs.web.cern.ch/availability_techniques/load_balancing.html).
