@@ -34,9 +34,9 @@ Here follows to create a DNS Load Balanced Alias for his service.
 As well as creation, the Ermis GUI also allows:
 
 * Modification with `"Modify LB Alias"`. The display should look as follows:
-  ![modifyalias.png](images/modifyalias.png "modifyalias")
+  ![modifyalias.png](https://user-images.githubusercontent.com/2835707/161525828-ff9f6066-4321-4e0c-9fc2-0b83ace9dab4.png "modifyalias")
 * And deletion with `"Delete LB Alias"`:
-  ![deletealias.png](images/deletealias.png "deletealias")
+  ![deletealias.png](https://user-images.githubusercontent.com/2835707/161525866-c2e54e27-b363-42d0-b2ee-a4fa4f79c131.png "deletealias")
 * You can also display the log of your LB alias in monit-timber.cern.ch by selecting it in the `"LB Alias Logs"` section of the GUI:
   ![displaylogalias](images/displaylogalias.png "displaylogalias")
 
