@@ -52,7 +52,7 @@ As the mechanics are the same as with creation, the maximal latency of the modif
 
 In what follows, we describe how a user should configure hosts designated to be behind a specific DNS LB alias.
 
-* First of all, you have to define the load balanced alias as described in the above section [DNS LB Alias Definition](DNS-LB-Alias-Setup#how-to-add-a-dns-load-balanced-alias).
+* First of all, you have to define the load balanced alias as described in the above section [How to add DNS Load Balanced Alias](DNS-LB-Alias-Setup#how-to-add-a-dns-load-balanced-alias).
 * Once this is done, alias member nodes may be configured for the LB alias by letting their Puppet configuration. This could be done either in the manifests or in the hiera data. The two options are as follow:
 
 
