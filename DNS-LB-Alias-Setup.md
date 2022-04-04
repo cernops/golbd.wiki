@@ -17,7 +17,7 @@ Here follows to create a DNS Load Balanced Alias for his service.
 
 3\. Fill a desired name for your alias as shown above. If it has not been specified, the domain `.cern.ch"` will be added. Note that the alias can also be on a subdomain, like `myalias.mydomain.cern.ch`.
 
-4\. Choose whether your alias will be `external`, ie. visible in the CERN external DNS server or not. Please note that being visible in the CERN external DNS server will not automatically open external access to the LB alias member nodes in the CERN firewall. If needed, please read the section [External Access](external.md).
+4\. Choose whether your alias will be `external`, ie. visible in the CERN external DNS server or not. Please note that being visible in the CERN external DNS server will not automatically open external access to the LB alias member nodes in the CERN firewall. If needed, please read the section [External Access](FAQ#external-access).
 
 5\. Provide a `hostgroup`. Only alias members belonging to the same base level `hostgroup` will be allowed. Only users that are owners of this `hostgroup` will be allowed to manage the alias.
 
