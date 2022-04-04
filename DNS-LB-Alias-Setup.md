@@ -13,7 +13,7 @@ Here follows to create a DNS Load Balanced Alias for his service.
 
 2\. Go to `Add LB Alias`. The display should look as follows:
 
-![addingfullalias.png ](images/addingfullalias.png "addingfullalias")
+![addingfullalias.png ](https://user-images.githubusercontent.com/2835707/161524812-384a4355-a43f-423c-ab4b-05d0dd921471.png "addingfullalias")
 
 3\. Fill a desired name for your alias as shown above. If it has not been specified, the domain `.cern.ch"` will be added. Note that the alias can also be on a subdomain, like `myalias.mydomain.cern.ch`.
 
