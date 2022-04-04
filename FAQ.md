@@ -1,6 +1,6 @@
 # Load metric and best_hosts
 
-For each period of time defined by the `polling_interval` parameter, the load balancer server does SNMP get requests on the alias member nodes to retrieve a load metric. The section [How to define DNS Load Balanced Alias Members](aliasmembers.md) explains how to configure the load metric as well as `health monitoring` conditions for the alias members. You may configure them to use combinations of `Collectd` metrics.
+For each period of time defined by the `polling_interval` parameter, the load balancer server does SNMP get requests on the alias member nodes to retrieve a load metric. The section [How to define DNS Load Balanced Alias Members](DNS-LB-Alias-Setup#how-to-define-dns-load-balanced-alias-members) explains how to configure the load metric as well as `health monitoring` conditions for the alias members. You may configure them to use combinations of `Collectd` metrics.
 
 The  `best_hosts` parameter defines the number of nodes exposed by the load balanced alias at any time.
 
