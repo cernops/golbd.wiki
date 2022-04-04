@@ -42,7 +42,7 @@ As well as creation, the Ermis GUI also allows:
 
   You will be re-directed to a timber dashboard. The default dashboard contains graphs showing the members of the alias over time. Cliking on the `Server logs` link will display the logs related to this particular alias
 
-  ![examplealiaslog](images/examplealiaslog.png "examplealiaslog")
+  ![examplealiaslog](https://user-images.githubusercontent.com/2835707/161525590-e64facee-5cf0-4c66-aa93-3f71e86b7c02.png "examplealiaslog")
 
 A user can do the modification and deletion operations as long as he is registered as owner of the base hostgroup of the alias, see man ai-pwn. Read operations are for the moment allowed to all authenticated users.
 
