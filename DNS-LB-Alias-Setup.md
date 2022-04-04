@@ -38,7 +38,7 @@ As well as creation, the Ermis GUI also allows:
 * And deletion with `"Delete LB Alias"`:
   ![deletealias.png](https://user-images.githubusercontent.com/2835707/161525866-c2e54e27-b363-42d0-b2ee-a4fa4f79c131.png "deletealias")
 * You can also display the log of your LB alias in monit-timber.cern.ch by selecting it in the `"LB Alias Logs"` section of the GUI:
-  ![displaylogalias](images/displaylogalias.png "displaylogalias")
+  ![displaylogalias](https://user-images.githubusercontent.com/2835707/161526413-709143c7-ca14-4fef-b2c9-58b414e494c9.png "displaylogalias")
 
   You will be re-directed to a timber dashboard. The default dashboard contains graphs showing the members of the alias over time. Cliking on the `Server logs` link will display the logs related to this particular alias
 
