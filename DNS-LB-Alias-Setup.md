@@ -25,7 +25,7 @@ Here follows to create a DNS Load Balanced Alias for his service.
 
 7\. Submit you request.
 
-8\. Configure the alias member nodes in `Puppet` following the section [How to define DNS Load Balanced Alias Members](aliasmembers.md).
+8\. Configure the alias member nodes in `Puppet` following the section [How to define DNS Load Balanced Alias Members](DNS-LB-Alias-Setup#how-to-define-dns-load-balanced-alias-members).
 
 9\. Wait until Puppet runs in the nodes and in the LBD server (max 30 min for the LBD server).
 
